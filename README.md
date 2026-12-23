@@ -1,180 +1,194 @@
 <div align="center">
-<h1>SARVASVA (सर्वस्व)</h1>
 
-### Overview
+# SARVASVA (सर्वस्व)
 
-This project is a **multilingual conversational AI assistant** crafted to assist users with:
+**A multilingual voice and text loan assistant for Indian users.**
+Talk to it in Hindi, Tamil, Kannada or seven other Indian languages. It asks about your loan step by step, then tells you whether you are likely eligible, what to fix and which documents to prepare.
 
-- **Loan Eligibility Checks**
-- **Customized Loan Application Guidance**
-- **Financial Literacy Tips**
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.0-000000?logo=flask&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Llama_3.3_70B_(Groq)-F55036)
+![Sarvam AI](https://img.shields.io/badge/Speech_%26_Translation-Sarvam_AI-6C47FF)
+![Telegram](https://img.shields.io/badge/Bot-Telegram-26A5E4?logo=telegram&logoColor=white)
 
-The assistant is built to simplify the loan process within the Indian banking context by supporting multiple languages and integrating seamless text and voice interactions.
+[Demo video](https://drive.google.com/file/d/19Y-WtDmbcXi07LdHjwKukSdD2rwqwn2-/view?usp=sharing) · [How it works](#how-it-works) · [Run it locally](#getting-started) · [Architecture](docs/ARCHITECTURE.md)
 
-> **Key Highlight:** The solution leverages **Sarvam AI APIs** to power robust language translation and speech processing, ensuring an inclusive experience for all users.
+<img src="docs/assets/screenshots/01-language.png" width="820" alt="SARVASVA language selection screen with ten Indian languages">
 
----
-
-## Demonstration Video
-
-Watch the full system functionality demonstration: [Watch Video](https://drive.google.com/file/d/19Y-WtDmbcXi07LdHjwKukSdD2rwqwn2-/view?usp=sharing)
+</div>
 
 ---
 
-## ✨ Features
+## The problem
 
-### 1. Loan Eligibility Check
+Loan information in India is mostly written in English banking jargon, while a large share of borrowers are more comfortable in their own language. First-time applicants often don't know whether they qualify, which documents they need, or why they were rejected.
 
-- **Interactive Assessment:** Gathers essential financial details from users.
-- **Dynamic Evaluation:** Assesses eligibility based on factors like income, credit score, and employment.
-- **Clear Outcome:** Delivers an explicit decision (approved or not) with detailed justifications.
+## What SARVASVA does
 
-### 2. Loan Application Guidance
+SARVASVA is a conversational assistant that runs a loan-eligibility interview in the user's language, by text or by voice:
 
-- **Step-by-Step Process:** Provides detailed instructions tailored to the chosen loan type.
-- **Document Checklist:** Offers a comprehensive list of required documents along with specific Indian banking requirements.
-- **Expert Recommendations:** Shares professional advice for optimizing the loan application process.
+1. The user picks one of **10 languages**: English, Hindi, Tamil, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati and Punjabi.
+2. The assistant asks **one question at a time**: loan type, amount, tenure, age, income, credit score and so on.
+3. When the user asks about eligibility (or after 15 answers), it gives a **structured assessment**:
+   - likely eligible or not, with reasons
+   - if eligible: application steps and a document checklist
+   - if not: what to improve, and alternative options
+4. Every reply is **translated** into the chosen language and can be **read aloud**.
 
-### 3. Financial Literacy Tips
+The same flow is also available as a **Telegram bot**.
 
-- **Actionable Advice:** Delivers practical tips on savings, credit management, and debt handling.
-- **Alternative Solutions:** Suggests other financing options when loan eligibility isn’t met.
+## Features
 
-### 4. Temple Gold Digitization (Mandir Sona)
+| Feature | Status | Where |
+| --- | --- | --- |
+| Step-by-step eligibility interview with a final assessment | ✅ Working | `main.py` → `/chat` |
+| Replies in 10 Indian languages (long texts are split into chunks) | ✅ Working | `/translate` |
+| Voice input (speech to text) | ✅ Working | `/speech-to-text` |
+| Voice output with a native speaker voice per language | ✅ Working | `/text-to-speech` |
+| Light and dark themes | ✅ Working | `templates/index.html` |
+| Telegram bot with voice replies | ✅ Prototype | `final/bot2.py` |
+| Loan document reader: upload a document, get a plain-language explanation read aloud | ⚠️ Partial: endpoint and UI exist, but OCR is disabled in the current build (see [Limitations](#limitations)) | `/read-document` |
+| Standalone eligibility form (Express + OpenRouter) | 🧪 Early experiment | `loan-app/` |
 
-- **Blockchain Tokenization:** Convert household/temple gold into digital NFTs (1 token = 1 gram)
-- **Borrow Without Deposit:** Get up to 70% of gold value as loan while gold stays at home
-- **Simple Process:** Upload photo → AI verification → Instant digital certificate
-- **Secure:** Gold locked digitally on Polygon blockchain during loan period
+## Screenshots
 
-### 5. Smart Loan Comparison & Recommendation
+| Chat (light) | Chat (dark) |
+| --- | --- |
+| <img src="docs/assets/screenshots/02-chat-light.png" alt="Chat screen in light theme with Hindi selected"> | <img src="docs/assets/screenshots/03-chat-dark.png" alt="Chat screen in dark theme"> |
 
-- **Compare Multiple Banks:** Analyzes interest rates, processing fees, and terms across lenders
-- **Personalized Recommendations:** Suggests best loan option based on your profile
-- **Transparent Display:** Shows EMIs, total payable amount, and hidden charges upfront
-- **Time-Saving:** Get best rates in seconds instead of visiting multiple banks
+<sub>Captured from a local run. The header ("CreditBot") cycles through scripts of the supported languages.</sub>
 
-### 6. Credit Twin - Personalized AI Credit Coach
+## How it works
 
-- **Predictive Analysis:** "Save ₹500/month → Boost eligibility by 12%"
-- **Gamified Progress:** Level up your financial credibility with actionable milestones
-- **Future Simulations:** See how financial decisions impact your loan eligibility
-- **Privacy First:** Credit twin data secured on blockchain ledger
-
-### 7. AI Ghost Transaction Simulator
-
-- **Pre-Commitment Visualization:** See exact monthly impact before taking loan
-- **Interactive Sandbox:** Test different loan amounts, tenures, and interest rates
-- **Cash Flow Forecast:** Understand how EMI affects your monthly budget
-- **Risk Assessment:** Get warnings about over-borrowing or financial strain
-
-### 8.Voice-Based Vernacular Document Reader
-
-- **OCR Technology:** Upload any loan document (PDF, image)
-- **Read Aloud:** AI reads document in your native language using Sarvam TTS
-- **Jargon Simplification:** Explains complex terms like "collateral," "floating rate," "moratorium"
-- **Highlight Key Clauses:** Automatically identifies important sections
-
----
-
-## 🤖 Sarvam AI API Integration
-
-The assistant’s multilingual capabilities are powered by **Sarvam AI APIs**, which include:
-
-- **Translate Text:** Seamlessly converts text between multiple Indian languages and English.
-- **Speech to Text:** Transcribes real-time speech into text, supporting interactive voice applications.
-- **Speech to Text Translate:** Translates spoken language in real time while transcribing.
-
-## 📝 AI-Driven Response Structure
-
-The assistant generates responses in a clear, structured format:
-
-### **A. Loan Eligibility Assessment**
-
-- States whether the loan is **approved or not**.
-- Provides detailed **reasons** for the decision.
-
-### **B. If Loan is Eligible:**
-
-1. **Loan Acquisition Process:**
-   - Step-by-step guidance for the loan application.
-   - Detailed bank procedures and expected timelines.
-2. **Required Documentation:**
-   - List of necessary documents with preparation tips.
-3. **Professional Financial Recommendations:**
-   - Strategies for loan optimization and long-term planning.
-
-### **C. If Loan is Not Eligible:**
-
-1. **Reasons for Rejection:**
-   - A detailed explanation of the decision.
-2. **Actionable Improvement Strategies:**
-   - Steps to enhance creditworthiness and financial health.
-3. **Alternative Financial Guidance:**
-   - Suggestions for alternative financing and future planning.
-
----
-
-## 💻 Technology Stack
-
-- **Backend:** Python (Flask)
-- **AI Processing:** OpenAI API
-- **Language & Speech:** **Sarvam AI APIs** (Translation, Speech-to-Text, Text-to-Speech)
-- **Frontend:** Web-based chatbot & Telegram Bot
-- **Hosting:** Planned on AWS / Google Cloud / RunAnywhere SDK
-
----
-
-## 🚀 Project Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Jihaan-Jain/SARVASVA.git
-
+```mermaid
+flowchart LR
+    U[User<br/>text or voice] --> FE[Web UI<br/>templates/index.html]
+    FE -- audio --> STT[/speech-to-text/]
+    STT --> SA1[Sarvam saarika:v2]
+    FE -- message --> CHAT[/chat/]
+    CHAT --> G[Groq<br/>Llama 3.3 70B]
+    CHAT -- English reply --> TR[/translate/]
+    TR --> SA2[Sarvam mayura:v1]
+    TR -- reply in user's language --> FE
+    FE -- read aloud --> TTS[/text-to-speech/]
+    TTS --> SA3[Sarvam bulbul:v2]
 ```
 
-### 2. Create a Virtual Environment
+- **Conversation:** `/chat` keeps a per-session message history and a system prompt that asks for details one at a time. When the user asks about eligibility, or after 15 questions, it adds an instruction to produce the final assessment.
+- **Language:** the model works in English. Replies are translated with Sarvam `mayura:v1`; texts over about 950 characters are split at sentence boundaries first.
+- **Voice:** speech is transcribed with Sarvam `saarika:v2`. Replies are spoken with `bulbul:v2`, using a configured voice for each language.
+
+More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | Python, Flask 2.0, Flask-CORS |
+| LLM | Llama 3.3 70B via Groq (web app); Gemini 1.5 Flash (Telegram bot) |
+| Speech and translation | Sarvam AI: `saarika:v2` (STT), `bulbul:v2` (TTS), `mayura:v1` (translation) |
+| Frontend | Single-page HTML, CSS and JavaScript |
+| Bot | python-telegram-bot |
+| Deployment config | Vercel (`vercel.json`) |
+
+## Getting started
+
+### Prerequisites
+
+- Python 3.10 or newer
+- A [Groq](https://console.groq.com) API key and a [Sarvam AI](https://www.sarvam.ai) API key
+
+### Run the web app
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # On macOS/Linux
-venv\Scripts\activate    # On Windows
-```
+git clone https://github.com/Jihaan-Jain/SARVASVA1.git
+cd SARVASVA1
 
-### 3. Install Dependencies
+python -m venv .venv
+# Windows:      .venv\Scripts\activate
+# macOS/Linux:  source .venv/bin/activate
 
-```bash
 pip install -r requirements.txt
+
+cp .env.example .env        # then add your two API keys
 ```
 
-### 4. Run the Application
+Start the server. The app is a Flask module (`main.py`) with no `__main__` block, so use the Flask CLI:
 
 ```bash
-python app.py
+# macOS/Linux
+FLASK_APP=main flask run
+
+# Windows PowerShell
+$env:FLASK_APP = "main"; flask run
 ```
 
----
+Open http://127.0.0.1:5000, pick a language and start chatting. The app stops at startup if either API key is missing.
 
-## 📸 Screenshots
+### Environment variables
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/a5020efb-d67c-4d0c-a32a-435f7c9161e0" width="600" alt="Home Page">
-  <p><strong>Home Page</strong></p>
-</div>
+| Variable | Required | Used for |
+| --- | --- | --- |
+| `GROQ_API_KEY` | Yes | Chat responses and document explanations |
+| `SARVAM_API_KEY` | Yes | Translation, speech to text, text to speech |
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/6eb29d78-a270-4a06-9616-02935d10b47b" width="600" alt="Loan Eligibility Check">
-  <p><strong>Home Page</strong></p>
-</div>
+### Telegram bot (optional)
 
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/16109fd8-0424-40d0-88b7-7d6084771035" width="600" alt="Loan Application Guidance">
-  <p><strong>Loan Application Guidance</strong></p>
-</div>
+`final/bot2.py` is the most complete bot version (`bot.py` and `bot1.py` are earlier iterations). It needs `python-telegram-bot` and `google-generativeai` (and optionally `pydub` for merging audio clips), which are not in `requirements.txt`, plus a Telegram bot token, a Gemini API key and a Sarvam API key configured at the top of the script.
 
----
+```bash
+pip install python-telegram-bot google-generativeai pydub
+python final/bot2.py
+```
 
-## Conclusion
+## API
 
-This project stands as a **user-friendly AI loan advisor** that transforms the loan application process with a focus on inclusivity and ease-of-use. By harnessing the power of **Sarvam AI APIs**, it ensures smooth, multilingual interactions that cater to the diverse needs of users in the Indian banking environment.
+| Method | Endpoint | Body | Returns |
+| --- | --- | --- | --- |
+| `POST` | `/chat` | `{message, session_id, reset?}` | `{response, questions_asked, assessment_provided}` |
+| `POST` | `/translate` | `{input, source_language_code, target_language_code, ...}` | `{translated_text}` |
+| `POST` | `/speech-to-text` | multipart `audio` (wav, mp3, ogg, m4a, webm) | transcript |
+| `POST` | `/text-to-speech` | `{inputs: [text], target_language_code}` | audio file |
+| `POST` | `/set-language` | `{language_code}` | confirmation |
+| `POST` | `/read-document` | multipart `document` | explanation (OCR currently disabled) |
+
+## Project structure
+
+```text
+SARVASVA1/
+├── main.py                 # Flask app: chat, translation, speech, document reader
+├── templates/index.html    # Single-page web UI
+├── static/images/          # Backgrounds and favicon
+├── final/                  # Telegram bot (bot2.py is the latest version)
+├── loan-app/               # Early Express + vanilla JS experiment
+├── vercel.json             # Vercel deployment config
+├── requirements.txt
+└── docs/                   # Architecture notes and screenshots
+```
+
+## Limitations
+
+This started as a hackathon project, and these are the known gaps:
+
+- **OCR is disabled.** `perform_ocr` in `main.py` was replaced with a stub so the app runs on Vercel, which has no Tesseract or Poppler. The document reader returns an error until a cloud OCR service is wired in.
+- **Eligibility comes from the LLM.** There is no rule engine or credit model, so treat the assessment as guidance, not a lending decision.
+- **State lives in memory.** Chat sessions are held in a Python dict, and the selected language is a single global. Both reset on restart and are shared across users, so this isn't production-ready for many concurrent users.
+- **No automated tests yet.**
+- **The hosted demo is currently offline.** The Vercel URL returns an error. Use the demo video or run it locally.
+
+## Roadmap
+
+These ideas came out of the original pitch. **None of them is implemented in this repository yet:**
+
+- Gold-backed loans with digital certificates for household gold
+- Side-by-side loan comparison across banks (rates, fees, EMIs)
+- A "credit coach" that shows how savings and repayments change eligibility
+- An EMI simulator that shows the monthly impact before you borrow
+- Cloud OCR to re-enable the document reader
+
+## Team
+
+- [Jihaan Jain](https://github.com/Jihaan-Jain)
+- [Sinchana M S](https://github.com/Sinchana-M-S)
+
+Built with [Sarvam AI](https://www.sarvam.ai) for Indian-language speech and translation, and [Groq](https://groq.com) for fast LLM inference.

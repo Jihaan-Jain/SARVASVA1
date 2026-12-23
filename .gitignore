@@ -5,3 +5,21 @@ myvenv/
 
 # Ignore environment variables file
 .env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime files
+uploads/
+audio/
+*.wav
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+.vscode/
